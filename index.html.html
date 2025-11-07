@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Pendidikan Gizi - Nabila Aysha Aulia</title>
+  <style>
+    :root{
+      --soto-blue: #2b90a8;
+      --bg:#f7fbfc;
+      --card:#ffffff;
+      --muted:#666;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; background:var(--bg); color:#111}
+    header{
+      background: linear-gradient(90deg, rgba(43,144,168,0.95), rgba(11,114,133,0.95));
+      color:white; padding:20px 20px; text-align:center;
+    }
+    header h1{margin:0;font-size:20px;letter-spacing:0.3px}
+    header p{margin:6px 0 0;font-size:14px;opacity:0.95}
+    nav{display:flex;gap:10px; justify-content:center; padding:12px; background:var(--soto-blue); position:sticky; top:0; z-index:10;}
+    .btn{background:white; color:var(--soto-blue); border-radius:8px; padding:10px 14px; border:none; cursor:pointer; font-weight:600; transition:0.3s}
+    .btn:hover{background:#e8f7fa;}
+    .container{max-width:900px;margin:24px auto;padding:18px}
+    .card{background:var(--card); border-radius:12px; padding:18px; box-shadow:0 6px 18px rgba(12,45,60,0.06)}
+    .muted{color:var(--muted)}
+    .hidden{display:none}
+    .section-title{font-size:18px;margin-bottom:8px;color:var(--soto-blue)}
+    .list{padding-left:18px}
+    label{display:block;margin:8px 0 4px;font-weight:600}
+    input[type=number]{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd}
+    .result{margin-top:12px;padding:12px;border-radius:8px;background:#f1f9fb}
+    footer{max-width:900px;margin:18px auto;text-align:center;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body onload="showSection('home')">
+  <header>
+    <h1>UIN Walisongo Semarang</h1>
+    <p>Fakultas Psikologi dan Kesehatan · Program Studi Gizi</p>
+  </header>
+
+  <nav>
+    <button class="btn" onclick="showSection('home')">Home</button>
+    <button class="btn" onclick="showSection('definisi')">Definisi</button>
+    <button class="btn" onclick="showSection('pengukuran')">Pengukuran</button>
+    <button class="btn" onclick="showSection('masalah')">Masalah Gizi</button>
+  </nav>
+
+  <div class="container">
+    <div class="card" id="home">
+      <h2 class="section-title">Home</h2>
+      <p><strong>Halooo Selamat Datang di Website Perhitungan Status Gizi</strong></p>
+      <p>Website ini dibuat untuk memenuhi tugas mata kuliah <strong>Pendidikan Gizi</strong> oleh <strong>Nabila Aysha Aulia</strong> NIM <strong>23070260031</strong> kelas <strong>Gizi 5B</strong>.</p>
+      <p>Di website ini kamu akan menemukan:</p>
+      <ul class="list">
+        <li>Definisi status gizi menurut WHO dan Peraturan Kementerian Kesehatan Republik Indonesia.</li>
+        <li>Penjelasan pengukuran Indeks Massa Tubuh (IMT) lengkap dengan kategori berdasarkan PERKEMENKES RI, contoh perhitungan, dan kalkulator IMT interaktif.</li>
+        <li>Penjelasan masalah gizi yang sering ditemukan di Indonesia serta langkah penanggulangannya.</li>
+      </ul>
+    </div>
+
+    <div class="card hidden" id="definisi">
+      <h2 class="section-title">Definisi Status Gizi</h2>
+      <h3>Menurut WHO</h3>
+      <p>Status gizi didefinisikan sebagai kondisi individu atau kelompok yang dihasilkan dari asupan, penyerapan, dan pemanfaatan nutrisi dalam jangka waktu tertentu. Status gizi mencakup berbagai aspek seperti kekurangan gizi (undernutrition), kelebihan gizi (overnutrition), dan ketidakseimbangan nutrisi spesifik. WHO menekankan bahwa status gizi optimal adalah kunci untuk mencegah penyakit tidak menular dan mendukung pertumbuhan serta perkembangan yang sehat.</p>
+      <h3>Menurut PERKEMENKES RI</h3>
+      <p>Menurut PERKEMENKES RI No. 75 Tahun 2013 tentang Standar Antropometri Anak, status gizi adalah keadaan tubuh seseorang yang dipengaruhi oleh asupan makanan, status kesehatan, dan faktor lingkungan. Di Indonesia, status gizi dievaluasi melalui indikator seperti IMT untuk dewasa, serta berat badan menurut umur (BB/U) dan tinggi badan menurut umur (TB/U) untuk anak-anak. Pemerintah menargetkan penurunan prevalensi masalah gizi melalui program seperti Posyandu dan pemberian suplemen gizi.</p>
+    </div>
+
+    <div class="card hidden" id="pengukuran">
+      <h2 class="section-title">Pengukuran IMT</h2>
+      <p><strong>Indeks Massa Tubuh (IMT) atau Body Mass Index (BMI)</strong> adalah ukuran sederhana untuk mengklasifikasikan apakah seseorang memiliki berat badan yang sehat berdasarkan tinggi dan berat badannya. IMT digunakan secara luas untuk skrining status gizi pada dewasa.</p>
+      <p><strong>Rumus IMT:</strong> Berat (kg) / (Tinggi (m))²</p>
+      <ul class="list">
+        <li>&lt;17.0: Kurus Berat</li>
+        <li>17.1–18.4: Kurus Ringan</li>
+        <li>18.5–25.0: Normal</li>
+        <li>25.1–27.0: Kelebihan Berat Badan (Overweight)</li>
+        <li>≥27.1: Obesitas</li>
+      </ul>
+      <h3>Contoh:</h3>
+      <p>Berat = 60 kg, Tinggi = 1.65 m → IMT = 60 / (1.65)² = 22.04 (Normal)</p>
+      <h3>Kalkulator IMT</h3>
+      <label>Berat (kg)</label>
+      <input id="berat" type="number" placeholder="Masukkan berat">
+      <label>Tinggi (cm)</label>
+      <input id="tinggi" type="number" placeholder="Masukkan tinggi">
+      <button class="btn" onclick="hitungIMT()">Hitung IMT</button>
+      <div id="hasilIMT" class="result">IMT: 16.53 (Kurus Berat)</div>
+      <div id="saranIMT" class="muted">Tambahkan asupan energi dan protein, makan lebih sering.</div>
+    </div>
+
+    <div class="card hidden" id="masalah">
+      <h2 class="section-title">Masalah Gizi di Indonesia</h2>
+      <ul class="list">
+        <li><strong>Wasting (Gizi Buruk Akut)</strong> merupakan kondisi di mana terjadi penurunan berat badan yang drastis dan cepat pada anak-anak, sering kali disebabkan oleh infeksi akut, kurangnya asupan makanan bergizi, atau kombinasi keduanya. Anak dengan wasting memiliki risiko tinggi terhadap kematian, gangguan pertumbuhan, dan penurunan daya tahan tubuh. Prevalensi wasting di Indonesia mencapai sekitar 7,7% pada anak di bawah usia lima tahun, menurut data SSGBI (Survei Status Gizi Balita Indonesia) terbaru. Faktor penyebab utama meliputi kemiskinan, akses terbatas terhadap air bersih dan sanitasi yang buruk, serta pola makan yang tidak seimbang selama masa krisis seperti bencana alam atau pandemi. Dampak jangka panjang termasuk peningkatan kerentanan terhadap penyakit infeksi seperti diare dan pneumonia. Upaya penanganan melibatkan program rehabilitasi gizi melalui posyandu, pemberian makanan tambahan (PMT), dan edukasi orang tua tentang pentingnya ASI eksklusif serta makanan pendamping ASI yang kaya nutrisi.</li>
+        <li><strong>Stunting</strong> adalah kondisi gagal tumbuh pada anak akibat kekurangan gizi kronis yang berlangsung lama, terutama selama 1.000 hari pertama kehidupan (dari kehamilan hingga usia dua tahun). Hal ini menyebabkan anak memiliki tinggi badan di bawah standar WHO untuk usianya, yang berdampak pada perkembangan fisik, kognitif, dan ekonomi di masa dewasa. Prevalensi stunting di Indonesia sekitar 21,6% pada anak balita, meskipun pemerintah menargetkan penurunan menjadi di bawah 14% pada 2024 melalui program prioritas nasional. Penyebab utama adalah asupan protein, vitamin, dan mineral (mikronutrien) yang tidak mencukupi, ditambah dengan infeksi berulang, sanitasi buruk, dan pola makan monoton yang bergantung pada karbohidrat seperti nasi tanpa variasi sayur, buah, atau protein hewani. Dampaknya meliputi penurunan IQ, prestasi belajar yang rendah, dan potensi hilangnya produktivitas ekonomi hingga triliunan rupiah per tahun. Solusi yang diterapkan termasuk intervensi gizi spesifik seperti pemberian kapsul vitamin A, deworming, dan promosi sanitasi melalui Gerakan 1000 Hari Pertama Kehidupan, serta diversifikasi pangan lokal seperti pemanfaatan ubi atau kacang-kacangan.</li>
+        <li><strong>Obesitas atau berat badan berlebih</strong> didefinisikan sebagai akumulasi lemak tubuh yang berlebihan yang dapat membahayakan kesehatan, sering kali disebabkan oleh pola makan tinggi kalori dari makanan olahan, minuman manis, dan gorengan, dikombinasikan dengan kurangnya aktivitas fisik akibat gaya hidup urban yang sedentary. Di Indonesia, transisi gizi dari kekurangan ke kelebihan ini semakin terlihat, dengan prevalensi obesitas mencapai 21,8% pada dewasa usia 18 tahun ke atas, berdasarkan Riskesdas 2018. Faktor risiko tambahan meliputi urbanisasi cepat, iklan makanan cepat saji, dan perubahan pola makan keluarga yang lebih bergantung pada makanan siap saji. Dampak kesehatan jangka pendek adalah peningkatan risiko diabetes tipe 2, hipertensi, dan penyakit jantung, sementara jangka panjang dapat membebani sistem kesehatan nasional. Pencegahan dilakukan melalui kampanye seperti Gerakan Masyarakat Hidup Sehat (Germas), yang mendorong konsumsi buah dan sayur minimal 5 porsi sehari, olahraga rutin 30 menit, serta regulasi iklan makanan tidak sehat dan pajak gula. Pendidikan gizi di sekolah dan komunitas juga menjadi kunci untuk mengubah perilaku.</li>
+        <li><strong>Anemia</strong> adalah kondisi di mana kadar hemoglobin darah rendah akibat kekurangan zat besi, yang paling sering memengaruhi ibu hamil, remaja perempuan, dan anak perempuan usia subur. Prevalensi anemia di Indonesia cukup tinggi, mencapai 48,3% pada remaja perempuan, menurut survei Kemenkes, dan bahkan lebih tinggi pada ibu hamil (sekitar 37%). Penyebab utama adalah diet rendah sumber zat besi hewani seperti daging merah atau ikan, ditambah dengan perdarahan menstruasi yang berat pada remaja dan kehilangan darah selama kehamilan. Faktor lain termasuk infeksi cacingan yang menghambat penyerapan zat besi dan konsumsi teh atau kopi berlebih yang menghambat absorpsi. Dampaknya meliputi kelelahan kronis, penurunan konsentrasi belajar, risiko kelahiran prematur pada ibu hamil, dan peningkatan mortalitas maternal. Solusi yang efektif mencakup suplementasi rutin tablet besi (Fe) melalui program POSBINDU dan antenatal care, diversifikasi pangan dengan mendorong konsumsi sayuran hijau daun seperti bayam atau kangkung yang kaya zat besi non-hewani, serta pengobatan cacingan massal. Kolaborasi dengan industri makanan untuk fortifikasi sereal dan tepung juga telah diterapkan untuk mengurangi prevalensi secara bertahap.</li>
+        <li><strong>Iodium Deficiency Disorders (IDD) atau Gangguan Kekurangan Yodium</strong> merujuk pada berbagai gangguan kesehatan akibat kekurangan yodium, yang esensial untuk produksi hormon tiroid yang mengatur metabolisme dan perkembangan otak. Meskipun prevalensi IDD di Indonesia telah menurun drastis berkat program iodisasi garam sejak 1980-an, kasus masih ditemukan di daerah pegunungan terpencil seperti Papua atau Nusa Tenggara Timur, dengan estimasi sekitar 10-15% populasi rentan. Penyebab utama adalah konsumsi garam non-iodium atau garam dengan kadar yodium rendah, dipengaruhi oleh tanah yang miskin yodium di wilayah pegunungan dan kurangnya akses terhadap garam berkualitas. Dampaknya sangat serius, termasuk pembengkakan tiroid (goiter), gangguan kognitif pada anak seperti keterlambatan bicara dan rendahnya IQ, serta peningkatan risiko keguguran pada ibu hamil. Upaya pencegahan nasional melibatkan mandat pemerintah untuk iodisasi universal garam rumah tangga (minimal 30 ppm yodium), pemantauan melalui survei IDD, dan edukasi masyarakat tentang pentingnya garam beryodium. Selain itu, fortifikasi makanan lain seperti minyak goreng atau susu juga dieksplorasi untuk daerah endemik, dengan target eliminasi IDD sepenuhnya pada 2030 sesuai komitmen global WHO.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>© 2025 Nabila Aysha Aulia - Website Tugas Pendidikan Gizi</footer>
+
+  <script>
+    function showSection(id){
+      ['home','definisi','pengukuran','masalah'].forEach(x=>{
+        document.getElementById(x).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function hitungIMT(){
+      const berat=parseFloat(document.getElementById('berat').value);
+      const tinggi=parseFloat(document.getElementById('tinggi').value)/100;
+      if(!berat||!tinggi){alert('Masukkan berat dan tinggi dengan benar');return;}
+      const imt=berat/(tinggi*tinggi);
+      let kategori="";
+      let saran="";
+
+      if(imt<17){
+        kategori="Kurus Berat";
+        saran="<strong>Masalah:</strong> Kekurangan energi kronis (KEK), risiko infeksi tinggi, dan gangguan pertumbuhan.<br><strong>Solusi:</strong> Tingkatkan asupan kalori dengan makanan bergizi seperti nasi, daging, telur, dan susu; konsultasi dokter untuk suplemen jika diperlukan; olahraga ringan untuk membangun massa otot.";
+      } else if(imt<=18.4){
+        kategori="Kurus Ringan";
+        saran="<strong>Masalah:</strong> Risiko malnutrisi ringan, kelelahan, dan penurunan imunitas.<br><strong>Solusi:</strong> Konsumsi makanan tinggi protein dan lemak sehat (kacang-kacangan, ikan); makan 3 kali sehari plus camilan bergizi; pantau berat badan secara rutin.";
+      } else if(imt<=25){
+        kategori="Normal";
+        saran="Status gizi Anda <strong>normal</strong>. Pertahankan pola makan seimbang dan aktivitas fisik secara rutin untuk menjaga kesehatan tubuh.";
+      } else if(imt<=27){
+        kategori="Kelebihan Berat Badan (Overweight)";
+        saran="<strong>Masalah:</strong> Risiko diabetes tipe 2, hipertensi, dan penyakit jantung.<br><strong>Solusi:</strong> Kurangi kalori harian dengan diet seimbang (sayur, buah, kurangi gula dan gorengan); olahraga aerobik 150 menit/minggu seperti jalan kaki; konsultasi ahli gizi.";
+      } else {
+        kategori="Obesitas";
+        saran="<strong>Masalah:</strong> Obesitas sentral, risiko kanker, dan gangguan sendi.<br><strong>Solusi:</strong> Program penurunan berat bertahap (0.5–1 kg/minggu) melalui diet rendah kalori dan tinggi serat; aktivitas fisik intens seperti berenang; screening medis untuk komorbiditas.";
+      }
+
+      const hasil=document.getElementById('hasilIMT');
+      hasil.classList.remove('hidden');
+      hasil.innerHTML=`IMT: ${imt.toFixed(2)} (${kategori})`;
+      const saranEl=document.getElementById('saranIMT');
+      saranEl.innerHTML=saran;
+    }
+  </script>
+</body>
+</html>
